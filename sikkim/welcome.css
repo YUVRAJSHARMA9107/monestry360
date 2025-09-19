@@ -1,0 +1,110 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212; /* Dark background - will be covered by image */
+    color: #e0e0e0; /* Light text */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow: hidden; /* Hide scrollbars if image overflows */
+    position: relative; /* Needed for absolute positioning of children */
+}
+
+.background-image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; /* Ensure it's behind the content */
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the entire container, cropping if necessary */
+    filter: brightness(50%) blur(3px); /* Darken and blur the image */
+    transform: scale(1.05); /* Slightly scale to avoid blurry edges from blur */
+}
+
+.welcome-container {
+    background-color: rgba(30, 30, 30, 0.85); /* Slightly transparent dark background for readability */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    z-index: 1; /* Ensure it's above the background image */
+    position: relative; /* Needed for z-index to work correctly */
+}
+
+.welcome-title {
+    font-size: 2.5rem;
+    color: #7dd3fc;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+.welcome-subtitle {
+    font-size: 1.1rem;
+    color: #c0c0c0;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.welcome-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.welcome-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #f0f0f0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.welcome-form input[type="text"],
+.welcome-form input[type="email"] {
+    width: calc(100% - 20px); /* Adjust for padding */
+    padding: 12px 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    font-size: 1rem;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+.welcome-form input[type="text"]:focus,
+.welcome-form input[type="email"]:focus {
+    outline: none;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 5px rgba(125, 211, 252, 0.5);
+}
+
+.btn.welcome-btn {
+    background-color: #7dd3fc;
+    color: #121212;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1.1rem;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn.welcome-btn:hover {
+    background-color: #a5f3fc;
+    transform: translateY(-2px);
+}
